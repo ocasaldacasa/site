@@ -91,10 +91,51 @@ ul.lz li:before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8p
 .lb .slides{flex:1;align-items:center}
 .lb .slides img{aspect-ratio:auto;height:100%;max-height:100%;object-fit:contain;cursor:default}
 .lb button.x{position:absolute;top:12px;right:12px;z-index:2;background:#fff;border:0;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer}
+/* comparar */
+.card .lk{text-decoration:none;color:inherit;display:flex;flex-direction:column;flex:1}
+.cf{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:0 16px 16px;margin-top:auto}
+.cf a{font-weight:700;font-size:.92rem;color:var(--acc);text-decoration:none}
+.cmpk{display:flex;align-items:center;gap:7px;font-size:.88rem;font-weight:600;color:var(--muted);cursor:pointer;user-select:none}
+.cmpk input{width:19px;height:19px;accent-color:var(--acc);margin:0}
+.cbar{position:fixed;left:50%;bottom:84px;transform:translate(-50%,calc(100% + 140px));visibility:hidden;z-index:7;background:var(--brand);color:#fff;border-radius:999px;padding:7px 7px 7px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 30px rgb(0 0 0/.25);transition:transform .25s;max-width:calc(100% - 24px);font-size:.9rem;white-space:nowrap}
+.cbar.on{transform:translate(-50%,0);visibility:visible}
+.cbar .btn{width:auto;padding:9px 16px;border-radius:999px;background:var(--acc);color:#fff}
+.cbar .btn:disabled{opacity:.45;cursor:default}
+.cbar .lp{background:none;border:0;color:#a3b2c7;font-size:1.1rem;cursor:pointer;padding:0 4px}
+@media(min-width:900px){.cbar{bottom:18px}}
+.ov{position:fixed;inset:0;z-index:15;background:rgb(10 20 38/.6);display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:100%;max-width:980px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;position:relative;padding:22px 18px calc(22px + env(safe-area-inset-bottom,0px))}
+@media(min-width:760px){.ov{align-items:center}.sheet{border-radius:20px;padding:28px}}
+.sheet .x{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:0;background:#fff;font-size:1.3rem;cursor:pointer;box-shadow:0 1px 3px rgb(0 0 0/.15)}
+.ctb{overflow-x:auto;margin:14px -18px 0;padding:0 18px}
+.ctb table{border-collapse:collapse;width:100%;min-width:560px;background:#fff;border-radius:14px;overflow:hidden}
+.ctb th,.ctb td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;font-size:.92rem}
+.ctb th{background:var(--chip);font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);width:110px;position:sticky;left:0;z-index:1}
+.ctb thead td{font-family:var(--d);font-size:1.1rem;font-weight:700}
+.ctb thead img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;margin-bottom:8px}
+.ctb .gh{margin-top:0;padding:9px 10px;font-size:.88rem}
+/* simulador */
+.sim{display:grid;grid-template-columns:1fr 1fr;gap:22px;background:var(--brand);color:#fff;border-radius:20px;padding:28px;margin:8px 0 36px}
+@media(max-width:820px){.sim{grid-template-columns:1fr;padding:20px}}
+.sim h2{font-size:clamp(1.4rem,4.5vw,1.9rem)}
+.sim .sb{color:#a3b2c7;margin:6px 0 4px;font-size:.95rem}
+.sim .eb{color:#7fd8bc}
+.sim label{display:block;font-size:.85rem;color:#c3cddb;margin:12px 0 6px}
+.sim input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgb(255 255 255/.2);background:rgb(255 255 255/.08);color:#fff;font:600 1.05rem var(--b)}
+.sim input::placeholder{color:#7d8ca3}
+.res{background:rgb(255 255 255/.06);border:1px solid rgb(255 255 255/.14);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px;align-self:start}
+.res .pm{font-family:var(--d);font-size:2.3rem;font-weight:700;color:#5fe0b5;line-height:1}
+.res p{color:#c3cddb;font-size:.9rem;margin:0}
+.res .ln{display:flex;justify-content:space-between;gap:10px;border-top:1px solid rgb(255 255 255/.12);padding-top:10px;font-size:.93rem}
+.lay .sim{margin:14px 0 0;grid-template-columns:1fr}
+.hbt{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.hbt button{width:auto;padding:10px 16px;font-size:.93rem;background:#fff;border:1px solid var(--line);color:var(--ink)}
 [hidden]{display:none!important}
 </style></head><body>
 <header class="top"><div class="in"><b id="home">Fran Souza · Lupiani Imóveis</b><span>CRECI 326277F<br>(11) 94519-4420</span></div></header>
 <main id="app"></main>
+<div class="cbar" id="cbar"><button class="lp" id="cbx" aria-label="Limpar seleção">✕</button><span id="cbn"></span><button class="btn" id="cbgo">Comparar</button></div>
+<div class="ov" id="ovm" hidden><div class="sheet" id="cmp"></div></div>
 <div class="lb" id="lb" hidden><button class="x" id="lbx">Fechar ✕</button><div class="slides" id="lbs"></div></div>
 <script>
 const D=[{"id":"alphapark","nome":"AlphaPark View","tipo":"Apartamentos","status":"Lançamento","cidade":"Barueri","local":"Ao lado do Parque Shopping Barueri, perto da Castello Branco e da estação Antônio João","maps":"AlphaPark View Barueri","pitch":"Morar abraçado por um parque, colado no Parque Shopping Barueri, com terraço gourmet e churrasqueira a carvão em todos os apartamentos.","fatos":[["Incorporação","Vemplan · Danpris"],["Entrega","1ªs torres out/2027 · últimas abr/2028"],["Varanda","Terraço gourmet com churrasqueira a carvão"]],"tipos":[["67 m²","2 suítes + lavabo · 1 ou 2 vagas"],["84 m²","3 suítes + lavabo · 1 ou 2 vagas"]],"lazer":["Piscina com borda infinita climatizada","Beach tennis","Pista de cooper","Bosque com trilha","Academia","Sauna","Playground"],"preco":599000,"imgs":["D0_fachada","D1_terraco_gourmet","D2a_planta_67m2","D2b_planta_84m2","D3_piscina_borda_infinita","D7_living","D10_bosque","D15_playground","D17_cozinha_living"]},{"id":"nid","nome":"NID Alphaville","tipo":"Apartamentos","status":"Lançamento","cidade":"Alphaville · Barueri","local":"Av. Sylvio Honório Álvares Penteado, quase ao lado do Shopping Tamboré","maps":"Av. Sylvio Honório Álvares Penteado Alphaville Barueri","pitch":"Alphaville com clima de resort: mais de 5 mil m² de paisagismo assinado por Beth Miyazaki, piscina resort e até casa de campo dentro do condomínio.","fatos":[["Incorporação","Plano&Plano"],["Paisagismo","Beth Miyazaki · +5 mil m²"],["Entrega","prevista nov/2028"],["Torres","5 torres · 442 unidades"]],"tipos":[["75 e 76 m²","2 dorms · 1 vaga"],["86 m²","3 dorms · 2 suítes"],["107 m²","4 dorms · 2 suítes · 2 vagas"],["130 a 154 m²","Duplex · 2 vagas"]],"lazer":["Piscina resort","Piscina coberta com raia de 25 m","Beach tennis","Quadra de tênis","Spa","Espaço gourmet com forno de pizza","Casa de campo","Brinquedoteca","Teen club","Pet aventura"],"preco":835116,"imgs":["D0_fachada","D1_praca_central","D2_planta_75m2","D3_piscina_resort","D7_living","D10_piscina_coberta","D15_playground","D17_espaco_gourmet"]},{"id":"dom","nome":"DOM Parque","tipo":"Apartamentos","status":"Pré-lançamento","cidade":"Barueri","local":"Ao lado do Parque Dom José · stand na R. Eduardo Leite da Silva, 139, Jardim Tupanci","maps":"Rua Eduardo Leite da Silva 139 Jardim Tupanci Barueri","pitch":"A maior torre de Barueri: 44 andares com vista para Alphaville, Tamboré ou o Parque Dom José, em fase de pré-lançamento.","fatos":[["Incorporação","P4 Collection"],["Torre","44 andares"],["Entrega","out/2030"],["Vistas","Alphaville · Parque · Tamboré"]],"tipos":[["49 e 51 m²","1 dorm · 1 ou 2 vagas"],["58 e 68 m²","2 dorms"],["77 m²","3 dorms · 2 suítes · 2 vagas"]],"lazer":["Piscina adulto com deck molhado","Piscina infantil com playground aquático","Casa de campo","Praça do fogo","Spa com sauna seca","Beach tennis","Sport bar","Espaço horta","Espaço gourmet","Coworking","Pet place","Brinquedoteca"],"preco":648239,"imgs":["D0_fachada","D1_piscina_deck_molhado","D2a_planta_49m2","D2b_planta_68m2","D2c_planta_77m2","D3_casa_de_campo","D7_living_68m2","D15_living_77m2","D17_living_49m2"]},{"id":"duo","nome":"Duo Stay Residence","tipo":"Studios","status":"Lançamento","cidade":"Alphaville · Barueri","local":"Av. Mackenzie, ao lado da Universidade Mackenzie","maps":"Avenida Mackenzie Alphaville Barueri","pitch":"Studios inteligentes ao lado do Mackenzie, com rooftop e infinity pool no 30º andar. Perfil forte para quem investe em locação com rentabilidade segura.","fatos":[["Incorporação","RSF"],["Rooftop","30º andar"],["Perfil","Morar ou investir"]],"tipos":[["31 a 33 m²","Studio · 1 vaga"],["35 m²","Studio · 1 vaga"],["38 m²","Studio · 1 vaga"],["39,5 m²","Studio · 1 vaga"]],"lazer":["Infinity pool no 30º andar","Sky lounge e sky deck","Cine sky lounge","Pool e spa","Sauna","Beach tennis","Pickleball","Coworking","Sunset bar","Espaço para delivery por drone"],"preco":458804,"imgs":["D0_portaria","D1_vista_rooftop","D2_planta_studio","D3_infinity_pool","D7_studio_living","D10_droneport","D15_pickleball","D17_sunset_bar"]},{"id":"artdesign","nome":"Art Design Residence","tipo":"Apartamentos","status":"Lançamento","cidade":"Alphaville · Barueri","local":"Av. Verte Ville, no 18 do Forte","maps":"Avenida Verte Ville 18 do Forte Barueri","pitch":"Um prédio onde a arte faz parte da arquitetura, com obras exclusivas do artista Solferini integradas ao projeto.","fatos":[["Incorporação","RSF"],["Arte","Obras exclusivas de Solferini"],["Unidades","Fechadura eletrônica e ponto para churrasqueira a gás"]],"tipos":[["58 m²","2 vagas (algumas: 1 carro + 1 moto)"],["79 m²","2 vagas"],["90 m²","2 vagas"],["157 m²","Duplex · 3 vagas"]],"lazer":["Piscina panorâmica com raia de 25 m","Piscina coberta aquecida","Spa quente e frio","Sauna com vista para a mata","Redário","Rooftop gourmet com piscina privativa","Sports bar"],"preco":null,"imgs":["D0_torre","D1_lobby_arte","D2_planta_58m2","D3_piscina_panoramica","D7_living","D10_rooftop_gourmet","D15_spa","D17_living_79m2"]},{"id":"artesano","nome":"Artesano Cantalupe","tipo":"Lotes","status":"Lançamento","cidade":"Alphaville · Barueri","local":"Acesso pelo Melville e pela Av. Marcos Penteado de Ulhôa Rodrigues","maps":"Artesano Cantalupe Alphaville","pitch":"Apenas 322 lotes no melhor terreno de Alphaville, cercados de Mata Atlântica, com clube completo para construir a casa do seu jeito.","fatos":[["Urbanismo","Artesano Urbanismo · MPD Vendas"],["Paisagismo","Ricardo Cardim · 6 nascentes"],["Áreas verdes","Quase metade da área · +2.000 árvores"],["Distâncias","5 min do Iguatemi Alphaville e da Castello · 2 min do Mackenzie"]],"tipos":[["450 a 832 m²","322 lotes"]],"lazer":["Piscina","Academia (CareClub)","Spa com crioimersão e sauna seca","Salão de festas","Lounge bar","Brinquedoteca","Mercado exclusivo","Coworking","Mirante","Trilha dos Ipês","Pomar","Playground naturalizado"],"preco":null,"imgs":["D0_vista_aerea","D1_piscina_clube","D2_implantacao_lotes","D3_clube_vista_aerea","D7_praca_sabia","D10_mirante","D15_clube_madeira","D17_piscina_por_do_sol"]},{"id":"royal","nome":"Royal Barueri","tipo":"Apartamentos","status":"Última fase","cidade":"Aldeia · Barueri","local":"Rua Rondônia, 71, Aldeia de Barueri · ao lado da Estação Antônio João e a 3 min a pé do Parque Shopping Barueri","maps":"Rua Rondônia 71 Barueri SP","pitch":"Fachada neoclássica e lazer de resort na Aldeia, um dos poucos bairros planos de Barueri, colado na estação Antônio João e no Parque Shopping. É o empreendimento mais imponente da região, agora na 2ª e última fase.","fatos":[["Incorporação","Spitaletti · RSF"],["Arquitetura","Kartal · paisagismo Mera · decoração Sharon Fliter"],["Royal II","2 torres · 30 pavimentos"],["Obra","Royal I e Royal II em construção"]],"tipos":[["57 m²","2 dorms · 1 suíte"],["74 m²","3 suítes + lavabo"],["79 m²","3 dorms · 1 suíte + lavabo"],["86 m²","3 dorms · 1 suíte + lavabo"],["105 m²","3 suítes + lavabo · terraço gourmet · depósito"]],"lazer":["Portaria blindada","Térreo elevado com pé-direito de 4,50 m","Complexo aquático com spa","Piscina coberta aquecida","Bar da piscina","Sauna de vidro com vista 180°","Espaço pet com bosque de 680 m²","Academia","Sports bar","Salão de festas e gourmet","Brinquedoteca e playground","Quadra poliesportiva","Espaço games","Mini mercado e espaço delivery"],"preco":null,"imgs":["D0_fachada","D1_fachada_noturna","D2a_planta_57m2","D2b_planta_74m2","D2c_planta_79m2","D2d_planta_86m2","D2e_planta_105m2","D3_voo_de_passaro","D4_piscina","D5_spa","D6_piscina_coberta","D7_sauna_vista","D8_bar_piscina","D9_sports_bar","D10_living_105m2","D11_suite_105m2"]},{"id":"joy","nome":"Joy Barueri","tipo":"Apartamentos","status":"Em obra","cidade":"Barueri","local":"Rua Terra, 56, Cruz Preta · 4 min do Hospital Municipal e do Parque Dom José, 8 min da Castello Branco","maps":"Rua Terra 56 Cruz Preta Barueri SP","pitch":"Apartamentos de 2 e 3 dormitórios pensados para a família, com áreas comuns entregues decoradas e equipadas, num pedaço tranquilo de Barueri. Assinado pela Dubai, construtora com histórico de obras entregues antes do prazo.","fatos":[["Incorporação","Dubai Incorporadora"],["Entrega","prevista nov/2028"],["Torre","1 torre · 176 unidades"],["Diferenciais","Guarita blindada com clausura · bancadas em pedra natural"]],"tipos":[["65 m²","2 suítes + lavabo · 1 vaga"],["85 m²","3 dorms (1 suíte) ou 2 suítes com living ampliado · 2 vagas"],["104 m²","Garden · 2 vagas"],["116 m²","Duplex · 2 suítes · 2 vagas"],["167 m²","Duplex · 3 dorms (1 suíte) + lavabo · 2 vagas"]],"lazer":["Piscina adulto e infantil","Solário","Praça do fogo","Cinema ao ar livre","Sports bar","Wine space","VIP space","Espaço gourmet e churrasqueira","Salão de festas","Coworking","Fitness","Quadra recreativa","Brinquedoteca e playground","Pet place","Espaço delivery e mini market"],"preco":645878,"imgs":["D0_fachada","D1_portaria","D2a_planta_65m2","D2b_planta_85m2","D2c_planta_85m2_living_ampliado","D2d_planta_duplex_116m2","D2e_planta_duplex_167m2","D3_piscina","D4_solario","D5_espaco_gourmet","D6_quadra","D7_praca_do_fogo","D8_sports_bar","D9_decorado_85m2","D10_terraco_duplex","D11_living_65m2","D12_coworking"]}];
@@ -111,12 +152,17 @@ const WA_SVG='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor
 
 function lista(){
   document.title='Lançamentos em Barueri e Alphaville · Fran Souza';
-  app.innerHTML=`<div class="wrap"><section class="hero"><h1>Lançamentos em Barueri e Alphaville</h1><p>Apartamentos, studios e lotes na planta, com fotos, plantas e valores. Escolha um e agende sua visita.</p></section>
-  <section class="grid">${D.map(e=>`<a class="card" href="/${e.id}/"><div class="ph"><img src="${IMG(e,e.imgs[0])}" alt="${esc(e.nome)}" loading="lazy"><span class="badge">${esc(e.status)}</span></div>
+  app.innerHTML=`<div class="wrap"><section class="hero"><h1>Lançamentos em Barueri e Alphaville</h1><p>Apartamentos, studios e lotes na planta, com fotos, plantas e valores. Compare lado a lado, simule sua parcela e agende sua visita.</p>
+  <div class="hbt"><button class="btn" data-go="sim">🧮 Simular minha parcela</button><button class="btn" data-go="grid">⚖️ Comparar imóveis</button></div></section>
+  <section class="grid" id="grid">${D.map(e=>`<div class="card"><a class="lk" href="/${e.id}/"><div class="ph"><img src="${IMG(e,e.imgs[0])}" alt="${esc(e.nome)}" loading="lazy"><span class="badge">${esc(e.status)}</span></div>
    <div class="bd"><span class="eb">${esc(e.tipo)} · ${esc(e.cidade)}</span><h2>${esc(e.nome)}</h2><span class="price">${preco(e)}</span>
-   <div class="chips">${e.tipos.map(t=>`<span class="chip">${esc(t[0])}</span>`).join('')}</div></div></a>`).join('')}</section>
+   <div class="chips">${e.tipos.map(t=>`<span class="chip">${esc(t[0])}</span>`).join('')}</div></div></a>
+   <div class="cf"><a href="/${e.id}/">Ver anúncio →</a><label class="cmpk"><input type="checkbox" data-cmp="${e.id}" ${sel.has(e.id)?'checked':''}>Comparar</label></div></div>`).join('')}</section>
+  ${simBox()}
   <p class="foot">Imagens ilustrativas. Valores e disponibilidade sujeitos a alteração.</p></div>
   <div class="bar"><div class="p"><b>Fran Souza</b><small>Lupiani Imóveis · CRECI 326277F</small></div><a class="btn wa" href="${wa()}" target="_blank" rel="noopener">${WA_SVG} Falar comigo</a></div>`;
+  ligaSim(); upBar();
+  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth',block:'start'}));
 }
 
 function anuncio(e){
@@ -136,6 +182,7 @@ function anuncio(e){
    <div class="box"><h3>Lazer e diferenciais</h3><ul class="lz">${e.lazer.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>
    <div class="box"><h3>Ficha técnica</h3><dl>${e.fatos.map(f=>`<dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd>`).join('')}</dl>
     <a class="btn gh" href="https://www.google.com/maps/search/${encodeURIComponent(e.maps)}" target="_blank" rel="noopener">Ver localização no mapa</a></div>
+   ${simBox(e)}
   </div><aside class="side"><div class="box"><div class="corr"><div class="av">FS</div><div><b>Fran Souza</b><small>Consultora de imóveis · Lupiani Imóveis</small><small>CRECI 326277F · (11) 94519-4420</small></div></div>
    <p style="margin:0 0 14px;color:var(--muted);font-size:.95rem">Te mostro o ${esc(e.nome)} de perto, com a tabela atualizada e as melhores unidades disponíveis.</p>
    <a class="btn wa" href="${wa(e)}" target="_blank" rel="noopener">${WA_SVG} Agendar visita</a>
@@ -150,11 +197,60 @@ function anuncio(e){
   th.forEach(t=>t.onclick=()=>ir(+t.dataset.i));
   sl.querySelectorAll('img').forEach(im=>im.onclick=()=>abre(fotos.map(n=>IMG(e,n)),+im.dataset.i));
   document.querySelectorAll('[data-pl]').forEach((im,i)=>im.onclick=()=>abre(pl.map(n=>IMG(e,n)),i));
+  ligaSim(e);
 }
+
+/* ---------- simulador ---------- */
+function simBox(e){return `<section class="sim" id="sim"><div>
+  <span class="eb">Simulador</span><h2>Quanto da sua renda cabe na parcela?</h2>
+  <p class="sb">Uma conta rápida para você chegar preparado. A simulação oficial eu faço com o banco, com os seus dados.</p>
+  <label for="r1">Sua renda bruta mensal</label><input id="r1" inputmode="numeric" placeholder="R$ 0">
+  <label for="r2">Renda de quem vai comprar junto (opcional)</label><input id="r2" inputmode="numeric" placeholder="R$ 0">
+  <label for="fg">Saldo de FGTS (opcional)</label><input id="fg" inputmode="numeric" placeholder="R$ 0">
+  <label for="en">Quanto você tem para a entrada (opcional)</label><input id="en" inputmode="numeric" placeholder="R$ 0">
+ </div><div class="res">
+  <span class="eb">Parcela máxima estimada</span><div class="pm" id="pm">R$ 0</div>
+  <p>Os bancos costumam aprovar parcelas de até 30% da renda bruta familiar. É a referência para o financiamento depois das chaves (ou durante a obra, no associativo).</p>
+  <div class="ln"><span>Renda familiar</span><b id="rf">R$ 0</b></div>
+  <div class="ln"><span>Para entrada (entrada + FGTS)</span><b id="re">R$ 0</b></div>
+  <a class="btn wa" id="simwa" target="_blank" rel="noopener">${WA_SVG} Quero minha simulação oficial</a>
+ </div></section>`}
+const num=el=>+String(el.value).replace(/\D/g,'')||0;
+function ligaSim(e){
+  const $=id=>document.getElementById(id), ids=['r1','r2','fg','en'];
+  const up=()=>{const rf=num($('r1'))+num($('r2'));$('pm').textContent=BRL(rf*.3);$('rf').textContent=BRL(rf);$('re').textContent=BRL(num($('fg'))+num($('en')));
+    $('simwa').href='https://wa.me/'+FONE+'?text='+encodeURIComponent(`Oi, Fran! Fiz a simulação no seu site${e?' (vendo o '+e.nome+')':''}. Renda familiar: ${$('rf').textContent}. Para entrada (entrada + FGTS): ${$('re').textContent}. Quero a simulação oficial e saber ${e?'como fica o '+e.nome+' pra mim':'quais imóveis cabem no meu orçamento'}.`);};
+  ids.forEach(i=>$(i).addEventListener('input',()=>{const n=num($(i));$(i).value=n?BRL(n):'';up();}));
+  up();
+}
+
+/* ---------- comparar ---------- */
+const sel=new Set;
+const fato=(e,k)=>{const f=e.fatos.find(x=>x[0].startsWith(k));return f?f[1]:'—'};
+function upBar(){const n=sel.size,cb=document.getElementById('cbar');
+  document.getElementById('cbn').textContent=n+(n===1?' selecionado · escolha mais 1':' selecionados');
+  cb.classList.toggle('on',n>0); document.getElementById('cbgo').disabled=n<2;}
+document.addEventListener('change',ev=>{const c=ev.target.dataset&&ev.target.dataset.cmp;if(!c)return;
+  if(ev.target.checked){if(sel.size>=3){ev.target.checked=false;alert('Compare até 3 imóveis por vez.');return}sel.add(c)}else sel.delete(c);upBar();});
+document.getElementById('cbx').onclick=()=>{sel.clear();document.querySelectorAll('[data-cmp]').forEach(i=>i.checked=false);upBar();};
+const ovm=document.getElementById('ovm');
+function fechaCmp(){ovm.hidden=true;document.body.style.overflow='';}
+ovm.onclick=ev=>{if(ev.target===ovm||ev.target.closest('[data-close]'))fechaCmp();};
+document.getElementById('cbgo').onclick=()=>{const es=[...sel].map(id=>D.find(e=>e.id===id));
+  const row=(t,f)=>`<tr><th>${t}</th>${es.map(e=>`<td>${f(e)}</td>`).join('')}</tr>`;
+  const msg='Oi, Fran! Estou comparando '+es.map(e=>e.nome).join(', ')+' no seu site. Me manda as tabelas e me ajuda a decidir?';
+  document.getElementById('cmp').innerHTML=`<button class="x" data-close aria-label="Fechar">×</button><span class="eb">Comparativo</span><h2 style="font-size:1.6rem;margin-top:4px">Lado a lado</h2>
+  <div class="ctb"><table><thead><tr><th></th>${es.map(e=>`<td><img src="${IMG(e,e.imgs[0])}" alt="">${esc(e.nome)}</td>`).join('')}</tr></thead><tbody>
+  ${row('Valor',e=>'<b>'+preco(e)+'</b>')}${row('Tipo',e=>esc(e.tipo))}${row('Região',e=>esc(e.cidade))}${row('Fase',e=>esc(e.status))}
+  ${row('Plantas',e=>e.tipos.map(t=>`<b>${esc(t[0])}</b> · ${esc(t[1])}`).join('<br>'))}${row('Entrega',e=>esc(fato(e,'Entrega')))}${row('Incorporação',e=>esc(fato(e,'Incorpora')!=='—'?fato(e,'Incorpora'):fato(e,'Urbanismo')))}
+  ${row('Destaques',e=>e.lazer.slice(0,5).map(esc).join('<br>'))}${row('',e=>`<a class="btn gh" href="/${e.id}/">Ver anúncio</a>`)}</tbody></table></div>
+  <a class="btn wa" style="margin-top:16px" href="https://wa.me/${FONE}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${WA_SVG} Me ajude a decidir entre eles</a>
+  <p class="foot" style="padding:10px 0 0">Valores de referência, sujeitos a alteração e disponibilidade.</p>`;
+  ovm.hidden=false;document.body.style.overflow='hidden';};
 const lb=document.getElementById('lb'), lbs=document.getElementById('lbs');
 function abre(list,i){ lbs.innerHTML=list.map(s=>`<img src="${s}" alt="">`).join(''); lb.hidden=false; requestAnimationFrame(()=>lbs.scrollLeft=i*lbs.clientWidth); }
 document.getElementById('lbx').onclick=()=>lb.hidden=true;
-document.addEventListener('keydown',ev=>{if(ev.key==='Escape')lb.hidden=true;});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){lb.hidden=true;fechaCmp();}});
 document.getElementById('home').onclick=()=>{location.href='/';};
 const e0=D.find(x=>x.id===(FIXO||location.hash.slice(1))); e0?anuncio(e0):lista();
 </script>
