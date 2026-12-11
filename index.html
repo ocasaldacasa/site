@@ -817,7 +817,7 @@ class Component extends DCLogic {
     var fReg = ['Todas', 'Barueri', 'Alphaville', 'Osasco', 'Outras regiões'].map(function (l) { var on = l === st.reg; return { label: l, pressed: on ? 'true' : 'false', style: chipStyle(on), pick: function () { self.setState({ reg: l, estilo: null, lim: 12 }); } }; });
     var fTipo = ['Todos', 'Apartamentos', 'Studios', 'Lotes'].map(function (l) { var on = l === st.tipo; return { label: l, pressed: on ? 'true' : 'false', style: chipStyle(on), pick: function () { self.setState({ tipo: l, estilo: null, lim: 12 }); } }; });
     P.forEach(function (p) { p.temImg = true; p.semImg = false; p.det = p.metragem; });
-    var EXTRA = (typeof window !== 'undefined' && window.__EXTRA__) ? window.__EXTRA__ : [];
+    var EXTRA = ((typeof window !== 'undefined' && window.__EXTRA__) ? window.__EXTRA__ : []);
     var waF = 'https://wa.me/5511945194420?text=';
     var TODOS = P.concat(EXTRA.map(function (e) { return { id: e.id, nome: e.nome, curto: e.nome, tipo: e.tipo, reg: e.reg, status: e.status, cidade: e.cidade, metragem: e.metragem, preco: e.preco, precoLabel: e.precoLabel, img: e.img, pos: 'center', temImg: !!e.img, semImg: !e.img, ini: e.nome.charAt(0), det: [e.metragem, e.dorms].filter(Boolean).join(' · ') || 'Sob consulta', href: waF + encodeURIComponent('Oi, Fran! Vi o ' + e.nome + ' no seu site e quero receber o book e os valores.') }; }));
     var qn = (st.q || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
