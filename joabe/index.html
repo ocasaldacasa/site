@@ -37,6 +37,10 @@ a{color:#E3C995}a:hover{color:#F3E2BC}
 .arch img,.card img{transition:transform 1s cubic-bezier(.2,.7,.2,1)}
 .arch:hover img,.card:hover img{transform:scale(1.06)}
 .card{position:relative;border-radius:26px;overflow:hidden;text-decoration:none;color:#fff;display:block;background:#16231D}
+.busca{width:100%;max-width:360px;box-sizing:border-box;font-family:var(--fb);font-size:17px;color:var(--ink);background:transparent;border:1px solid var(--chipOff);border-radius:999px;padding:13px 20px 13px 46px;outline:none;min-height:48px}
+.busca:focus{border-color:#C9A66B}
+.mais{font-family:var(--fb);font-size:16px;font-weight:600;color:var(--ink);background:transparent;border:1.5px solid var(--ink);border-radius:999px;padding:15px 30px;cursor:pointer;min-height:48px}
+.mais:hover{background:#C9A66B;border-color:#C9A66B;color:#1A140A}
 .chip{font-family:var(--fb);font-size:15px;font-weight:500;padding:12px 20px;border-radius:999px;cursor:pointer;min-height:46px}
 .tile{display:flex;align-items:center;gap:14px;padding:16px 20px;text-decoration:none;color:var(--ink);flex:1 1 180px;min-height:48px;border-radius:18px}
 .tile:hover{background:rgba(127,127,127,.16);color:var(--ink)}
@@ -57,6 +61,36 @@ a{color:#E3C995}a:hover{color:#F3E2BC}
 .jar:hover .body{transform:translateY(-8px);box-shadow:inset 10px 0 20px rgba(255,255,255,.95),inset -12px 0 26px rgba(28,43,36,.07),0 36px 50px rgba(28,43,36,.18)}
 .jar .bld{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);max-width:88%;max-height:74%;object-fit:contain;filter:drop-shadow(0 10px 12px rgba(28,43,36,.25))}
 .jar .tag{position:absolute;left:10%;right:10%;bottom:16px;background:#F6EEDD;border:1px solid #C9A66B;border-radius:10px;padding:10px 8px;text-align:center;box-shadow:0 4px 10px rgba(28,43,36,.1)}
+.vitrine{position:relative;overflow:hidden;background:var(--page);color:var(--ink)}
+.vt-glow{position:absolute;left:50%;top:58%;width:1200px;height:700px;transform:translate(-50%,-50%);background:radial-gradient(ellipse,rgba(201,166,107,.26),rgba(0,0,0,0) 62%);pointer-events:none}
+.vt-floor{position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.22));pointer-events:none}
+.dia .vt-floor{background:linear-gradient(180deg,rgba(0,0,0,0),rgba(120,95,60,.10))}
+.stage{position:relative;height:640px;perspective:1700px;margin-top:20px}
+.ring{position:absolute;left:50%;top:0;width:0;height:500px;transform-style:preserve-3d}
+.vcard{position:absolute;left:-155px;top:0;width:310px;height:450px;transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .9s,filter .9s;transform-style:preserve-3d}
+.vin{position:relative;width:100%;height:100%;border-radius:26px;overflow:hidden;border:1px solid rgba(255,235,200,.38);box-shadow:0 44px 70px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.3);animation:vfloat 6.5s ease-in-out infinite;background:#16231D}
+.vin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vin::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 30%);pointer-events:none}
+.vshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,16,13,.05) 30%,rgba(10,16,13,.9) 100%)}
+.vtxt{position:absolute;left:20px;right:20px;bottom:24px;color:#F5F0E6;text-align:center;z-index:2}
+.vbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;font-family:var(--fb);font-size:15px;font-weight:600;color:#1A140A;background:#E3C995;border-radius:999px;padding:11px 20px;text-decoration:none;min-height:44px;box-sizing:border-box}
+.vbtn:hover{background:#F3E2BC;color:#1A140A}
+.vhit{position:absolute;inset:0;background:transparent;border:0;cursor:pointer;z-index:3}
+.vshadow{position:absolute;left:10%;right:10%;bottom:-62px;height:26px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.45),rgba(0,0,0,0) 70%);animation:vshad 6.5s ease-in-out infinite}
+.ped{position:absolute;left:50%;bottom:58px;width:940px;height:190px;transform:translateX(-50%);pointer-events:none}
+.ped .side{position:absolute;left:0;right:0;top:62px;bottom:0;border-radius:0 0 470px 470px / 0 0 72px 72px;background:linear-gradient(90deg,#211B14,#5C4E3B 48%,#2A231B)}
+.ped .top{position:absolute;left:0;right:0;top:0;height:128px;border-radius:50%;background:radial-gradient(ellipse at 50% 38%,#7C6B51,#4C4032 58%,#382F25);border:1px solid rgba(227,201,149,.4);box-shadow:inset 0 0 50px rgba(0,0,0,.45),0 0 60px rgba(201,166,107,.18)}
+.dia .ped .side{background:linear-gradient(90deg,#B9AA90,#E6DAC3 48%,#BFAF94)}
+.dia .ped .top{background:radial-gradient(ellipse at 50% 38%,#FBF6EC,#E7DCC8 60%,#D6C8AE);border-color:rgba(122,92,43,.35);box-shadow:inset 0 0 40px rgba(122,92,43,.15)}
+.vbar{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:8px;border-radius:999px;z-index:6}
+.vbar button.arr{width:46px;height:46px;border-radius:50%;border:1px solid var(--glassLine);background:rgba(127,127,127,.12);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.vbar button.arr:hover{background:#C9A66B;color:#1A140A}
+.vdots{display:flex;justify-content:center;gap:10px;margin-top:22px}
+.vdots button{width:12px;height:12px;padding:0;border-radius:999px;border:0;cursor:pointer;transition:width .4s,background .4s}
+@keyframes vfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes vshad{0%,100%{transform:scaleX(1);opacity:.9}50%{transform:scaleX(.82);opacity:.55}}
+@media (max-width:980px){.stage{zoom:.7}}
+@media (max-width:620px){.stage{zoom:.46}}
 /* ---- capa ---- */
 .hero-frame{position:relative;height:1090px;border-radius:40px;overflow:hidden;border:1px solid var(--glassLine);box-shadow:0 40px 120px rgba(0,0,0,.45)}
 .sky{position:absolute;inset:0;transition:opacity 1.2s ease}
@@ -350,30 +384,48 @@ a{color:#E3C995}a:hover{color:#F3E2BC}
 
 <!-- ============ JEITOS DE MORAR ============ -->
 <sc-if value="{{ isFran }}" hint-placeholder-val="{{ true }}">
-<section id="jeitos" style="background: var(--paper); color: #1C2B24; border-top: 1px solid rgba(28,43,36,.12)">
-<div style="max-width: 1360px; margin: 0 auto; padding: 100px 40px 110px; box-sizing: border-box">
-<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; flex-wrap: wrap; margin-bottom: 48px">
+<section id="jeitos" class="vitrine">
+<div aria-hidden="true" class="vt-glow"></div>
+<div aria-hidden="true" class="vt-floor"></div>
+<div style="position: relative; max-width: 1360px; margin: 0 auto; padding: 100px 40px 80px; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; flex-wrap: wrap">
 <div>
-<p class="eb" style="margin: 0 0 18px; color: #7A5C2B">Escolha pelo seu momento</p>
-<h2 class="d" style="margin: 0; font-size: calc(var(--ds) * clamp(50px, 5.2vw, 78px)); line-height: .98; color: #1C2B24">Jeitos de morar</h2>
+<p class="eb" style="margin: 0 0 18px; color: var(--acc)">Escolha pelo seu momento</p>
+<h2 class="d" style="margin: 0; font-size: calc(var(--ds) * clamp(50px, 5.2vw, 78px)); line-height: .98">Jeitos de morar</h2>
 </div>
-<p style="margin: 0; max-width: 440px; font-size: 17px; line-height: 1.6; color: #3F4B45">Clima de resort, tudo perto, renda ou espaço para construir. Toque no pote que combina com você e eu separo os imóveis.</p>
+<p style="margin: 0; max-width: 440px; font-size: 17px; line-height: 1.6; color: var(--mute)">Clima de resort, tudo perto, renda ou espaço para construir. Gire a vitrine e toque no jeito que combina com você.</p>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 26px">
-<sc-for list="{{ jeitos }}" as="j" hint-placeholder-count="5">
-<a class="jar" href="{{ j.href }}" onClick="{{ j.pick }}">
-<span class="lid" aria-hidden="true"></span>
-<span class="neck" aria-hidden="true"></span>
-<span class="body">
-<sc-if value="{{ j.temImg }}" hint-placeholder-val="{{ true }}"><img class="bld" src="{{ j.img }}" alt="{{ j.alt }}"></sc-if>
-<sc-if value="{{ j.isLote }}" hint-placeholder-val="{{ false }}"><svg class="bld" width="190" height="170" viewBox="0 0 190 170" fill="none" aria-hidden="true"><path d="M10 150h170" stroke="#7A5C2B" stroke-width="1.5"></path><path d="M30 150v-26M30 124c-14 0-16-30 0-36 16 6 14 36 0 36z" stroke="#1C2B24" stroke-width="1.4" fill="#C9D8BF"></path><path d="M70 150v-40M70 110c-22 0-24-46 0-56 22 10 20 56 0 56z" stroke="#1C2B24" stroke-width="1.4" fill="#B6CBA8"></path><path d="M120 150v-30M120 120c-16 0-18-34 0-42 16 8 14 42 0 42z" stroke="#1C2B24" stroke-width="1.4" fill="#C9D8BF"></path><path d="M150 150v-22M150 128c-12 0-13-26 0-31 12 5 11 31 0 31z" stroke="#1C2B24" stroke-width="1.4" fill="#D7E2CD"></path><path d="M40 162h110" stroke="#C9A66B" stroke-width="1.2" stroke-dasharray="4 5"></path></svg></sc-if>
-<sc-if value="{{ j.isPronto }}" hint-placeholder-val="{{ false }}"><svg class="bld" width="190" height="170" viewBox="0 0 190 170" fill="none" aria-hidden="true"><path d="M10 150h170" stroke="#7A5C2B" stroke-width="1.5"></path><path d="M38 150V84l57-44 57 44v66z" fill="#F3E6CC" stroke="#1C2B24" stroke-width="1.5"></path><path d="M28 90l67-56 67 56" stroke="#1C2B24" stroke-width="1.8"></path><rect x="82" y="108" width="26" height="42" fill="#C9A66B" stroke="#1C2B24" stroke-width="1.2"></rect><rect x="52" y="96" width="20" height="18" fill="#FFF7E2" stroke="#1C2B24" stroke-width="1.2"></rect><rect x="118" y="96" width="20" height="18" fill="#FFF7E2" stroke="#1C2B24" stroke-width="1.2"></rect><path d="M95 72c-5-4-8-6-8-9a3.5 3.5 0 0 1 8-1.6 3.5 3.5 0 0 1 8 1.6c0 3-3 5-8 9z" fill="#C9A66B"></path></svg></sc-if>
-<span class="tag"><span class="d" style="display: block; font-size: calc(var(--ds) * 22px); line-height: 1.08; color: #1C2B24; white-space: pre-line">{{ j.t }}</span></span>
-</span>
-<span style="display: block; margin-top: 16px; text-align: center; font-size: 15px; color: #3F4B45">{{ j.n }}</span>
-<span style="display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 6px; font-size: 15px; font-weight: 600; color: #7A5C2B">{{ j.cta }}
-<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
-</a>
+<div class="stage" role="region" aria-roledescription="carrossel" aria-label="Jeitos de morar">
+<div class="ped" aria-hidden="true"><span class="side"></span><span class="top"></span></div>
+<div class="ring">
+<sc-for list="{{ vitrine }}" as="v" hint-placeholder-count="5">
+<div class="vcard" style="{{ v.pos }}">
+<span class="vshadow" aria-hidden="true"></span>
+<div class="vin" style="animation-delay: {{ v.delay }}s">
+<img src="{{ v.img }}" alt="{{ v.alt }}">
+<span class="vshade" aria-hidden="true"></span>
+<div class="vtxt">
+<p class="eb" style="margin: 0 0 8px; font-size: 10px; color: #E3C995">Jeito de morar</p>
+<p class="d" style="margin: 0; font-size: calc(var(--ds) * 30px); line-height: 1.05; white-space: pre-line">{{ v.t }}</p>
+<sc-if value="{{ v.isCur }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 10px 0 0; font-size: 14px; color: rgba(245,240,230,.86)">{{ v.n }}</p>
+<a class="vbtn" href="{{ v.href }}" onClick="{{ v.go }}">{{ v.cta }}</a>
+</sc-if>
+</div>
+<sc-if value="{{ v.isSide }}" hint-placeholder-val="{{ false }}"><button class="vhit" onClick="{{ v.focus }}" aria-label="{{ v.label }}"></button></sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+<div class="vbar glass">
+<button class="arr" onClick="{{ vPrev }}" aria-label="Jeito anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<span style="min-width: 260px; text-align: center; font-size: 16px; font-weight: 600">{{ vAtual }}</span>
+<button class="arr" onClick="{{ vNext }}" aria-label="Próximo jeito"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+</div>
+</div>
+<div class="vdots" role="group" aria-label="Escolher jeito de morar">
+<sc-for list="{{ vDots }}" as="d" hint-placeholder-count="5">
+<button onClick="{{ d.pick }}" aria-label="{{ d.label }}" aria-pressed="{{ d.on }}" style="{{ d.style }}"></button>
 </sc-for>
 </div>
 </div>
@@ -404,11 +456,19 @@ a{color:#E3C995}a:hover{color:#F3E2BC}
 </div>
 </div>
 </div>
-<p style="margin: 0 0 22px; font-size: 16px; color: var(--mute)">{{ contagem }}</p>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin: 0 0 24px">
+<p style="margin: 0; font-size: 16px; color: var(--mute)">{{ contagem }}</p>
+<div style="position: relative; flex: 0 1 360px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="position: absolute; left: 18px; top: 15px; color: var(--mute)"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+<label for="busca" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Buscar empreendimento pelo nome</label>
+<input id="busca" class="busca" type="search" placeholder="Buscar pelo nome" value="{{ busca }}" onChange="{{ onBusca }}">
+</div>
+</div>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px">
-<sc-for list="{{ lista }}" as="p" hint-placeholder-count="9">
-<a class="card" href="{{ p.href }}" style="height: 480px">
-<img src="{{ p.img }}" alt="{{ p.nome }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: {{ p.pos }}">
+<sc-for list="{{ listaVis }}" as="p" hint-placeholder-count="9">
+<a class="card" href="{{ p.href }}" style="height: 440px">
+<sc-if value="{{ p.temImg }}" hint-placeholder-val="{{ true }}"><img src="{{ p.img }}" alt="{{ p.nome }}" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: {{ p.pos }}"></sc-if>
+<sc-if value="{{ p.semImg }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(circle at 70% 25%, rgba(201,166,107,.35), rgba(0,0,0,0) 55%), linear-gradient(160deg, #24362D, #121C17); display: flex; align-items: flex-start; justify-content: flex-end; padding: 70px 26px 0"><span class="d" style="font-size: 120px; line-height: 1; color: rgba(227,201,149,.22)">{{ p.ini }}</span></span></sc-if>
 <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,16,13,.35) 0%, rgba(10,16,13,0) 30%, rgba(10,16,13,0) 48%, rgba(10,16,13,.92) 100%)"></div>
 <div style="position: absolute; top: 18px; left: 18px; right: 18px; display: flex; justify-content: space-between; gap: 8px">
 <span class="gd" style="font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: 999px">{{ p.status }}</span>
@@ -419,12 +479,25 @@ a{color:#E3C995}a:hover{color:#F3E2BC}
 <p class="d" style="margin: 0; font-size: calc(var(--ds) * 36px); line-height: 1.02">{{ p.nome }}</p>
 <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.2)">
 <span><span style="display: block; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: rgba(245,240,230,.76)">{{ p.precoLabel }}</span><span style="font-size: 20px; font-weight: 600; color: #E3C995">{{ p.preco }}</span></span>
-<span style="font-size: 15px; color: rgba(245,240,230,.92)">{{ p.metragem }}</span>
+<span style="font-size: 15px; color: rgba(245,240,230,.92); text-align: right">{{ p.det }}</span>
 </div>
 </div>
 </a>
 </sc-for>
 </div>
+<sc-if value="{{ temMais }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 40px">
+<button class="mais" onClick="{{ verMais }}">Mostrar mais empreendimentos</button>
+<span style="font-size: 14px; color: var(--mute)">{{ mostrando }}</span>
+</div>
+</sc-if>
+<sc-if value="{{ vazio }}" hint-placeholder-val="{{ false }}">
+<div style="text-align: center; padding: 40px 20px; border: 1.5px dashed var(--chipOff); border-radius: 24px; margin-top: 10px">
+<p class="d" style="margin: 0; font-size: calc(var(--ds) * 30px)">Nenhum empreendimento com esse filtro</p>
+<p style="margin: 10px 0 18px; color: var(--mute)">Me conta o que você procura que eu busco para você.</p>
+<a class="btn-gold" href="{{ wa }}">Falar com a Fran</a>
+</div>
+</sc-if>
 </div>
 </section>
 
@@ -689,7 +762,14 @@ Quero minha simulação oficial</a>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { tema: null, reg: 'Todas', tipo: 'Todos', sel: 'royal', r1: 0, r2: 0, en: 0, fg: 0 };
+    this.state = { tema: null, reg: 'Todas', tipo: 'Todos', sel: 'royal', r1: 0, r2: 0, en: 0, fg: 0, vi: 0, vUser: false, lim: 12, q: '' };
+  }
+  componentDidMount() {
+    var self = this;
+    this._vt = setInterval(function () { if (!self.state.vUser) self.setState({ vi: (self.state.vi + 1) % 5 }); }, 5200);
+  }
+  componentWillUnmount() {
+    clearInterval(this._vt);
   }
   renderVals() {
     var B = '/_blob/';
@@ -734,14 +814,19 @@ class Component extends DCLogic {
       p.dist = p.dist.map(function (d) { return { a: d[0], t: d[1] }; });
     });
     function chipStyle(on) { return on ? 'background: #C9A66B; color: #1A140A; border: 1px solid #C9A66B' : 'background: transparent; color: var(--ink); border: 1px solid var(--chipOff)'; }
-    var fReg = ['Todas', 'Alphaville', 'Barueri'].map(function (l) { var on = l === st.reg; return { label: l, pressed: on ? 'true' : 'false', style: chipStyle(on), pick: function () { self.setState({ reg: l, estilo: null }); } }; });
-    var fTipo = ['Todos', 'Apartamentos', 'Studios', 'Lotes'].map(function (l) { var on = l === st.tipo; return { label: l, pressed: on ? 'true' : 'false', style: chipStyle(on), pick: function () { self.setState({ tipo: l, estilo: null }); } }; });
-    var lista = P.filter(function (p) { return (st.reg === 'Todas' || p.reg === st.reg) && (st.tipo === 'Todos' || p.tipo === st.tipo); });
+    var fReg = ['Todas', 'Barueri', 'Alphaville', 'Osasco', 'Outras regiões'].map(function (l) { var on = l === st.reg; return { label: l, pressed: on ? 'true' : 'false', style: chipStyle(on), pick: function () { self.setState({ reg: l, estilo: null, lim: 12 }); } }; });
+    var fTipo = ['Todos', 'Apartamentos', 'Studios', 'Lotes'].map(function (l) { var on = l === st.tipo; return { label: l, pressed: on ? 'true' : 'false', style: chipStyle(on), pick: function () { self.setState({ tipo: l, estilo: null, lim: 12 }); } }; });
+    P.forEach(function (p) { p.temImg = true; p.semImg = false; p.det = p.metragem; });
+    var EXTRA = (typeof window !== 'undefined' && window.__EXTRA__) ? window.__EXTRA__ : [];
+    var waF = 'https://wa.me/5511945194420?text=';
+    var TODOS = P.concat(EXTRA.map(function (e) { return { id: e.id, nome: e.nome, curto: e.nome, tipo: e.tipo, reg: e.reg, status: e.status, cidade: e.cidade, metragem: e.metragem, preco: e.preco, precoLabel: e.precoLabel, img: e.img, pos: 'center', temImg: !!e.img, semImg: !e.img, ini: e.nome.charAt(0), det: [e.metragem, e.dorms].filter(Boolean).join(' · ') || 'Sob consulta', href: waF + encodeURIComponent('Oi, Fran! Vi o ' + e.nome + ' no seu site e quero receber o book e os valores.') }; }));
+    var qn = (st.q || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    var lista = TODOS.filter(function (p) { return (st.reg === 'Todas' || p.reg === st.reg) && (st.tipo === 'Todos' || p.tipo === st.tipo) && (!qn || p.nome.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').indexOf(qn) >= 0); });
     var contagem = lista.length === 1 ? '1 empreendimento encontrado' : lista.length + ' empreendimentos encontrados';
-    function filtra(reg, tipo) { return function () { self.setState({ reg: reg, tipo: tipo, estilo: null }); }; }
+    function filtra(reg, tipo) { return function () { self.setState({ reg: reg, tipo: tipo, estilo: null, lim: 12 }); }; }
     var colecoes = [
-      { t: 'Alphaville\ncom clima de resort', n: '4 empreendimentos em Alphaville', img: '/v2/nid_D3_piscina_resort.jpg', alt: 'Piscina resort do NID Alphaville', mt: 0, pick: filtra('Alphaville', 'Todos') },
-      { t: 'Barueri\nperto de tudo', n: '5 empreendimentos em Barueri', img: '/v2/alphapark_D10_bosque.jpg', alt: 'Bosque com ipês do AlphaPark View', mt: 40, pick: filtra('Barueri', 'Todos') },
+      { t: 'Alphaville\ncom clima de resort', n: nAlpha + ' empreendimentos em Alphaville', img: '/v2/nid_D3_piscina_resort.jpg', alt: 'Piscina resort do NID Alphaville', mt: 0, pick: filtra('Alphaville', 'Todos') },
+      { t: 'Barueri\nperto de tudo', n: nBar + ' empreendimentos em Barueri', img: '/v2/alphapark_D10_bosque.jpg', alt: 'Bosque com ipês do AlphaPark View', mt: 40, pick: filtra('Barueri', 'Todos') },
       { t: 'Studios\npara investir', n: 'Ao lado do Mackenzie', img: '/v2/duo_D17_sunset_bar.jpg', alt: 'Sunset bar do Duo Stay', mt: 0, pick: filtra('Todas', 'Studios') },
       { t: 'Lotes\nentre a mata', n: 'Para construir do seu jeito', img: '/v2/artesano_D3_clube_vista_aerea.jpg', alt: 'Vista aérea do clube do Artesano', mt: 40, pick: filtra('Todas', 'Lotes') }
     ];
@@ -779,6 +864,9 @@ class Component extends DCLogic {
       wa: 'https://wa.me/' + PF.num + '?text=' + encodeURIComponent(msg)
     };
     var atalho = { ap: filtra('Todas', 'Apartamentos'), st: filtra('Todas', 'Studios'), lt: filtra('Todas', 'Lotes') };
+    var lim = st.lim || 12;
+    var listaVis = lista.slice(0, lim);
+    var nAlpha = TODOS.filter(function (p) { return p.reg === 'Alphaville'; }).length, nBar = TODOS.filter(function (p) { return p.reg === 'Barueri'; }).length, nAp = TODOS.filter(function (p) { return p.tipo === 'Apartamentos'; }).length;
     var isNoite = tema === 'noite';
     function estilo(ids, reg, tipo) { return function () { self.setState({ reg: reg, tipo: tipo, estilo: ids }); }; }
     if (st.estilo) { lista = lista.filter(function (p) { return st.estilo.indexOf(p.id) >= 0; }); contagem = (lista.length === 1 ? '1 empreendimento' : lista.length + ' empreendimentos') + ' para investir'; }
@@ -789,9 +877,28 @@ class Component extends DCLogic {
       { t: 'Lotes\npara construir', n: 'Entre a Mata Atlântica', cta: 'Ver os lotes', temImg: false, isLote: true, isPronto: false, img: '', alt: '', href: '#empreendimentos', pick: estilo(null, 'Todas', 'Lotes') },
       { t: 'Prontos\npara morar', n: 'Casas e apartamentos para mudar já', cta: 'Ver os prontos', temImg: false, isLote: false, isPronto: true, img: '', alt: '', href: '/joabe/', pick: function () {} }
     ];
+    var VT = [
+      { t: 'Alphaville\ncom clima de resort', n: nAlpha + ' empreendimentos em Alphaville', cta: 'Ver os imóveis', img: '/v2/nid_D3_piscina_resort.jpg', alt: 'Piscina resort do NID Alphaville', href: '#empreendimentos', go: estilo(null, 'Alphaville', 'Todos') },
+      { t: 'Barueri\nperto de tudo', n: nBar + ' empreendimentos em Barueri', cta: 'Ver os imóveis', img: '/v2/alphapark_D10_bosque.jpg', alt: 'Bosque com ipês do AlphaPark View', href: '#empreendimentos', go: estilo(null, 'Barueri', 'Todos') },
+      { t: 'Para\ninvestir', n: 'Compactos perto do trem e do Mackenzie', cta: 'Ver os imóveis', img: '/v2/duo_D17_sunset_bar.jpg', alt: 'Sunset bar do Duo Stay ao entardecer', href: '#empreendimentos', go: estilo(['duo', 'hub'], 'Todas', 'Todos') },
+      { t: 'Lotes\npara construir', n: 'Entre a Mata Atlântica', cta: 'Ver os lotes', img: '/v2/artesano_D3_clube_vista_aerea.jpg', alt: 'Vista aérea do clube do Artesano', href: '#empreendimentos', go: estilo(null, 'Todas', 'Lotes') },
+      { t: 'Prontos\npara morar', n: 'Casas e apartamentos para mudar já', cta: 'Ver os prontos', img: '/v2/royal_D10_living_105m2.jpg', alt: 'Sala de estar decorada', href: '/joabe/', go: function () {} }
+    ];
+    var NV = VT.length, vi = st.vi || 0;
+    function vgo(k) { return function () { self.setState({ vi: (k + NV) % NV, vUser: true }); }; }
+    var POS = { '0': 'transform: translateX(0px) translateZ(90px) rotateY(0deg) scale(1.08); opacity: 1; z-index: 5; filter: none',
+      '1': 'transform: translateX(310px) translateZ(-70px) rotateY(-30deg) scale(.9); opacity: .95; z-index: 4; filter: brightness(.82)',
+      '-1': 'transform: translateX(-310px) translateZ(-70px) rotateY(30deg) scale(.9); opacity: .95; z-index: 4; filter: brightness(.82)',
+      '2': 'transform: translateX(560px) translateZ(-220px) rotateY(-40deg) scale(.76); opacity: .75; z-index: 3; filter: brightness(.6)',
+      '-2': 'transform: translateX(-560px) translateZ(-220px) rotateY(40deg) scale(.76); opacity: .75; z-index: 3; filter: brightness(.6)' };
+    var vitrine = VT.map(function (v, i) {
+      var k = ((i - vi) % NV + NV) % NV; if (k > 2) k -= NV;
+      return { t: v.t, n: v.n, cta: v.cta, img: v.img, alt: v.alt, href: v.href, go: v.go, pos: POS[String(k)], delay: (i * 1.1).toFixed(1), isCur: k === 0, isSide: k !== 0, focus: vgo(i), label: 'Ver ' + v.t.replace('\n', ' ') };
+    });
+    var vDots = VT.map(function (v, i) { var on = i === vi; return { pick: vgo(i), on: on ? 'true' : 'false', label: v.t.replace('\n', ' '), style: on ? 'width: 34px; background: #C9A66B' : 'width: 12px; background: var(--chipOff)' }; });
     var nada = function () {};
     var tiles = isFran ? [
-      { t: 'Apartamentos', s: '7 empreendimentos', href: '#empreendimentos', pick: estilo(null, 'Todas', 'Apartamentos'), icPredio: true, icStudio: false, icLote: false, icCasa: false },
+      { t: 'Apartamentos', s: nAp + ' empreendimentos', href: '#empreendimentos', pick: estilo(null, 'Todas', 'Apartamentos'), icPredio: true, icStudio: false, icLote: false, icCasa: false },
       { t: 'Studios', s: 'Morar ou investir', href: '#empreendimentos', pick: estilo(null, 'Todas', 'Studios'), icPredio: false, icStudio: true, icLote: false, icCasa: false },
       { t: 'Lotes', s: 'Construa do seu jeito', href: '#empreendimentos', pick: estilo(null, 'Todas', 'Lotes'), icPredio: false, icStudio: false, icLote: true, icCasa: false }
     ] : [
@@ -821,8 +928,10 @@ class Component extends DCLogic {
       isFran: isFran, isJoabe: !isFran, segF: isFran ? 'on' : '', segJ: isFran ? '' : 'on',
       wa: waBase, falar: isFran ? 'Falar com a Fran' : 'Falar com o Joabe',
       tagline: isFran ? 'Os lançamentos que estão desenhando a região, com plantas, valores e quem conhece cada detalhe.' : 'Casas e apartamentos prontos para você mudar já, escolhidos por quem conhece cada rua da região.',
-      mapaHref: isFran ? '#mapa' : '/#mapa', mapaTxt: isFran ? '9 empreendimentos no mapa real' : 'Ver os lançamentos no mapa',
-      jeitos: jeitos, tiles: tiles, fPronto: fPronto, esqueletos: [1, 2, 3], sobre: sobre,
+      mapaHref: isFran ? '#mapa' : '/#mapa', mapaTxt: isFran ? 'Barueri e Alphaville no mapa real' : 'Ver os lançamentos no mapa',
+      listaVis: lista.slice(0, lim), temMais: lista.length > lim, vazio: lista.length === 0, mostrando: 'Mostrando ' + Math.min(lim, lista.length) + ' de ' + lista.length,
+      verMais: function () { self.setState({ lim: lim + 12 }); }, busca: st.q || '', onBusca: function (e) { self.setState({ q: e.target.value, lim: 12 }); },
+      jeitos: jeitos, vitrine: vitrine, vDots: vDots, vAtual: VT[vi].t.replace('\n', ' '), vPrev: vgo(vi - 1), vNext: vgo(vi + 1), tiles: tiles, fPronto: fPronto, esqueletos: [1, 2, 3], sobre: sobre,
       contato: isFran ? { tel: '(11) 94519-4420', nome: 'Fran Souza · CRECI 326277F', imob: 'Lupiani Imóveis' } : { tel: '(11) 97787-2753', nome: 'Joabe Souza · CRECI 323722F', imob: 'Corretor de imóveis' },
       isNoite: isNoite, isDia: !isNoite,
       toggle: function () { self.setState({ tema: isNoite ? 'dia' : 'noite' }); },
